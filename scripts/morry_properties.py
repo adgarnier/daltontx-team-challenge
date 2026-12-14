@@ -16,9 +16,9 @@ from Bio.PDB import MMCIFParser, NeighborSearch
 # setting up the chosen folder and output headers
 folder_path = "/Users/morganemotlik/Desktop/analysis/structures"
 headers = ['STRUCTURE_ID', 'INTERFACE_SIZE', 'CHARGE', 'MOST_COMMON_AA', 'MISSING_AA', 'AA_COMPOSITION']
+files = sorted(os.listdir(folder_path))
 structure_ID = []
 chain_ID = []
-files = sorted(os.listdir(folder_path))
 amino_acids = []
 
 # setting up for subsequent charge measurement
@@ -26,7 +26,7 @@ positive = ["LYS", "ARG"]
 negative = ["ASP", "GLU"]
 charge = 0
 
-with open('/Users/morganemotlik/Desktop/analysis/output/ouput_cif.csv', "w", newline="", encoding="utf-8") as file:
+with open('ouput_cif.csv', "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerow(headers)
     for filename in files:
