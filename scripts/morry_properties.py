@@ -95,7 +95,20 @@ with open('ouput_cif.csv', "w", newline="", encoding="utf-8") as file:
             missing = [x for x in AAs if x not in amino_acids]
             
             '''
-            write a line in the output file
+            write a line in the output .csv file for each structure
             '''
-            writer.writerow([structure_ID, len(contacts), charge, common, missing, aa_count])
+             def clean(value):
+                if isinstance(value, list):
+                    return ", ".join(map(str, value))
+                return str(value).replace("[", "").replace("]", "").replace("'", "")
+            
+            writer.writerow([
+                clean(structure_ID),
+                len(contacts),
+                clean(charge),
+                clean(result_common),
+                clean(missing),
+                clean(aa_count)
+            
+                ])
 
